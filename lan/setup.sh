@@ -65,7 +65,7 @@ up -d
 ###
 echo "Step 9. Start file browser"
 
-docker compose -f $setup_dir/file-browser.compose.yml \
+docker compose -f $setup_dir/file-browser/file-browser.compose.yml \
 --env-file env.d/file-browser.env \
 up -d
 
