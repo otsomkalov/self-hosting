@@ -221,6 +221,32 @@ services:
     networks:
       - general
   
+  oauth2-lidarr:
+    image: quay.io/oauth2-proxy/oauth2-proxy:latest
+    container_name: oauth2-lidarr
+    restart: unless-stopped
+    environment: 
+      OAUTH2_PROXY_PROVIDER: keycloak-oidc
+      OAUTH2_PROXY_CLIENT_ID: ${LIDARR_CLIENT_ID}
+      OAUTH2_PROXY_CLIENT_SECRET: ${LIDARR_CLIENT_SECRET}
+      OAUTH2_PROXY_COOKIE_SECRET: ${COOKIE_SECRET}
+      OAUTH2_PROXY_COOKIE_NAME: _oauth2_lidarr
+      OAUTH2_PROXY_REDIRECT_URL: https://server.local/lidarr/oauth2/callback
+      OAUTH2_PROXY_PROXY_PREFIX: /lidarr/oauth2
+      OAUTH2_PROXY_UPSTREAMS: http://lidarr:8686
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${ISSUER_URL}
+      OAUTH2_PROXY_REVERSE_PROXY: true
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_WHITELIST_DOMAINS: server.local
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+    expose:
+      - 4180
+    depends_on:
+      - lidarr
+    networks:
+      - general
+
   jellyfin:
     image: jellyfin/jellyfin
     container_name: jellyfin
